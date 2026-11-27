@@ -1,3 +1,9 @@
+"""Real-time eye-blink detection from the webcam.   python scripts/demo.py   (Esc to quit)"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'eyeblink'))
+
 import cv2
 import numpy as np
 import torchvision.transforms as transforms

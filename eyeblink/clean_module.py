@@ -1,6 +1,9 @@
 from networks import *
 from functions import *
 import importlib
+import os
+
+WEIGHTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'weights')
 
 
 
@@ -13,7 +16,7 @@ def load_net():
     cfg = Config()
     cfg.experiment_name = experiment_name 
     cfg.data_name = data_name
-    meanface_indices, reverse_index1, reverse_index2, max_len = get_meanface('/workspace/Eye_blink_detection/src/weights/meanface.txt', cfg.num_nb)
+    meanface_indices, reverse_index1, reverse_index2, max_len = get_meanface(os.path.join(WEIGHTS_DIR, 'meanface.txt'), cfg.num_nb)
     
     resnet18 = models.resnet18(pretrained=cfg.pretrained)
     net = Pip_resnet18(resnet18, cfg.num_nb, num_lms=cfg.num_lms, input_size=cfg.input_size, net_stride=cfg.net_stride)
@@ -29,7 +32,7 @@ def load_net():
 
     # model, weight가 저장된 경로
 
-    state_dict = torch.load('/workspace/Eye_blink_detection/src/weights/epoch59.pth', map_location=device) # weights into model
+    state_dict = torch.load(os.path.join(WEIGHTS_DIR, 'epoch59.pth'), map_location=device) # weights into model
     # model에 적용하기 위해 인스턴스 메서드로 상태 반영
     net.load_state_dict(state_dict)
     

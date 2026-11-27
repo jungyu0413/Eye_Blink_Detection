@@ -8,7 +8,7 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.tensorboard import SummaryWriter
 
-import src.models.gaze_frame_net as gaze_frame_net
+import gaze.models.gaze_frame_net as gaze_frame_net
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

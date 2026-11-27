@@ -4,10 +4,13 @@ import clean_ear_utils
 import time
 from functions import *
 import faceboxes_detector
+import os
+
+WEIGHTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'weights')
 
 def demo_image(image, net, preprocess, input_size, net_stride, num_nb, use_gpu, device, reverse_index1, reverse_index2, max_len):
     st_time = time.time()
-    detector = faceboxes_detector.FaceBoxesDetector('FaceBoxes', '/workspace/Eye_blink_detection/src/weights/FaceBoxesV2.pth', use_gpu, device)
+    detector = faceboxes_detector.FaceBoxesDetector('FaceBoxes', os.path.join(WEIGHTS_DIR, 'FaceBoxesV2.pth'), use_gpu, device)
 
 
     det_box_scale = 1.2

@@ -6,7 +6,7 @@ import torch.nn as nn
 import cv2 as cv
 import numpy as np
 
-from src.configs import cfg
+from gaze.configs import cfg
 
 
 BN_MOMENTUM = 0.1

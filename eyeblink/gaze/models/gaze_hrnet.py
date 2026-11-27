@@ -15,7 +15,7 @@ import logging
 import torch
 import torch.nn as nn
 
-from src.configs import cfg
+from gaze.configs import cfg
 
 
 BN_MOMENTUM = 0.1

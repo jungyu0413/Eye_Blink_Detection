@@ -5,8 +5,8 @@ import cv2 as cv
 import numpy as np
 import json
 
-import src.utils.gaze as gaze_util
-import src.utils.heatmap as heatmap_util
+import gaze.utils.gaze as gaze_util
+import gaze.utils.heatmap as heatmap_util
 
 
 class UnityEyesDataset(Dataset):

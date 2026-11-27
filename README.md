@@ -72,25 +72,23 @@ https://github.com/user-attachments/assets/b1eec16e-8bb2-493a-8ac3-433b92a5d2bc
 
 ```bash
 git clone https://github.com/jungyu0413/Eye_Blink_Detection.git && cd Eye_Blink_Detection
-pip install torch torchvision opencv-python numpy
+pip install -r requirements.txt
 ```
 
-**Weights.** The FaceBoxes detector (`src/weights/FaceBoxesV2.pth`) and the Pixel-in-Pixel Net landmark model
-(`src/weights/epoch59.pth`, WFLW configuration in `src/experiments/WFLW/`) are included. The detector is loaded by an
-absolute path in [`src/clean_realtime_module.py` line 10](src/clean_realtime_module.py#L10); point it at your copy
-of `src/weights/FaceBoxesV2.pth`.
+**Weights.** The FaceBoxes detector (`weights/FaceBoxesV2.pth`), the Pixel-in-Pixel Net landmark model
+(`weights/epoch59.pth`, WFLW configuration in `eyeblink/experiments/WFLW/`) and the mean face (`weights/meanface.txt`)
+are included and found automatically.
 
 <br>
 
 ## 🚀 Inference
 
 ```bash
-cd src
-python main.py        # opens webcam 0, draws the eye landmarks, EAR and blink count
+python scripts/demo.py        # opens webcam 0, draws the eye landmarks, EAR and blink count
 ```
 
-Press `Esc` to stop; the average FPS and the final blink count are printed on exit. [`src/clean_module.py`](src/clean_module.py) loads the landmark network and
-[`src/clean_realtime_module.py`](src/clean_realtime_module.py) runs detection, landmarks and the EAR update for one
+Press `Esc` to stop; the average FPS and the final blink count are printed on exit. [`eyeblink/clean_module.py`](eyeblink/clean_module.py) loads the landmark network and
+[`eyeblink/clean_realtime_module.py`](eyeblink/clean_realtime_module.py) runs detection, landmarks and the EAR update for one
 frame, so the module can be dropped into another capture loop.
 
 <br>
@@ -102,17 +100,18 @@ frame, so the module can be dropped into another capture loop.
 
 ```
 Eye_Blink_Detection/
-├── src/
-│   ├── main.py                   # webcam demo
+├── eyeblink/
 │   ├── clean_module.py           # loads Pixel-in-Pixel Net
 │   ├── clean_realtime_module.py  # per-frame detection, landmarks and EAR
-│   ├── clean_ear_utils.py        # eye aspect ratio and blink counting
+│   ├── clean_ear_utils.py        # eye aspect ratio
 │   ├── detector.py, faceboxes_detector.py, functions.py, networks.py
 │   ├── utils/                    # FaceBoxes prior boxes and NMS
 │   ├── experiments/WFLW/         # Pixel-in-Pixel Net configuration
-│   ├── weights/                  # FaceBoxesV2.pth, epoch59.pth, meanface.txt
-│   └── src/                      # gaze-estimation code (MPIIGaze / UnityEyes models)
-└── docs/                         # project page
+│   └── gaze/                     # gaze-estimation code (MPIIGaze / UnityEyes models), not used by the demo
+├── scripts/                      # demo.py (webcam demo)
+├── weights/                      # FaceBoxesV2.pth, epoch59.pth, meanface.txt
+├── docs/                         # project page
+└── requirements.txt
 ```
 
 </details>
@@ -138,7 +137,7 @@ If you find this work useful for your research, please cite our paper.
 
 The code written for this project is released under the [MIT](LICENSE) license. Third-party components keep their
 own licenses: the FaceBoxes utilities (NMS code © Microsoft, MIT), [Pixel-in-Pixel Net](https://github.com/jhb86253817/PIPNet)
-and the dlib landmark models under `src/src/models/`.
+and the dlib landmark models under `eyeblink/gaze/models/`.
 
 ## 🙏 Acknowledgements
 
