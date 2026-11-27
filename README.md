@@ -1,4 +1,4 @@
-<h2 align="center">Study on Facial Composite Feature Analysis for Determining<br>Subject Anxiety Levels on Low-Power Computing Modules</h2>
+<h2 align="center">Study on Facial Composite Feature Analysis for Determining Subject Anxiety Levels on Low-Power Computing Modules</h2>
 
 <p align="center">
   <a href="https://jungyu0413.github.io/"><strong>JunGyu Lee</strong></a>
